@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusMind — AI Agent Orchestration Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🧠</span>
+                    <span class="logo-text">NexusMind</span>
+                </div>
+                <button id="new-chat-btn" class="btn btn-primary" title="New Chat">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>New Chat</span>
+                </button>
+            </div>
+
+            <div class="sidebar-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="session-search" placeholder="Search sessions..." autocomplete="off">
+            </div>
+
+            <div id="session-list" class="session-list">
+                <!-- Sessions loaded dynamically -->
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-section-title">Tools</div>
+                <button class="sidebar-tool-btn" data-panel="memory">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg>
+                    <span>Memory</span>
+                </button>
+                <button class="sidebar-tool-btn" data-panel="skills">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <span>Skills</span>
+                </button>
+                <button class="sidebar-tool-btn" data-panel="workspace">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>Workspace</span>
+                </button>
+                <button class="sidebar-tool-btn" data-panel="settings">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main id="main" class="main">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <button id="sidebar-toggle" class="btn-icon" title="Toggle Sidebar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="topbar-title">
+                    <span id="session-title">NexusMind</span>
+                    <span id="model-badge" class="model-badge">GPT-4</span>
+                </div>
+                <div class="topbar-actions">
+                    <select id="model-select" class="model-select">
+                        <option value="gpt-4">GPT-4</option>
+                        <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                        <option value="claude-3-opus-20240229">Claude 3 Opus</option>
+                        <option value="claude-3-sonnet-20240229">Claude 3 Sonnet</option>
+                        <option value="llama3">Llama 3 (Ollama)</option>
+                        <option value="mistral">Mistral (Ollama)</option>
+                    </select>
+                    <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Messages Area -->
+            <div id="messages" class="messages">
+                <div id="welcome-screen" class="welcome">
+                    <div class="welcome-icon">🧠</div>
+                    <h1>Welcome to NexusMind</h1>
+                    <p class="welcome-subtitle">AI Agent Orchestration Platform</p>
+                    <p class="welcome-desc">Persistent memory · Multi-agent collaboration · Self-learning skills</p>
+                    <div class="welcome-cards">
+                        <div class="welcome-card" data-prompt="What can you do? Show me your tools and capabilities">
+                            <div class="welcome-card-icon">🔧</div>
+                            <div class="welcome-card-title">Explore Tools</div>
+                            <div class="welcome-card-desc">Discover 12+ built-in tools</div>
+                        </div>
+                        <div class="welcome-card" data-prompt="Tell me about your memory system and persistent memory features">
+                            <div class="welcome-card-icon">🧠</div>
+                            <div class="welcome-card-title">Persistent Memory</div>
+                            <div class="welcome-card-desc">Cross-session intelligence</div>
+                        </div>
+                        <div class="welcome-card" data-prompt="Show me your available skills and how the skill system works">
+                            <div class="welcome-card-icon">📚</div>
+                            <div class="welcome-card-title">Skill Library</div>
+                            <div class="welcome-card-desc">Self-improving capabilities</div>
+                        </div>
+                        <div class="welcome-card" data-prompt="How does multi-agent collaboration work in NexusMind?">
+                            <div class="welcome-card-icon">🤖</div>
+                            <div class="welcome-card-title">Multi-Agent</div>
+                            <div class="welcome-card-desc">Parallel AI collaboration</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="message-list" class="message-list"></div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-container">
+                    <div id="slash-commands" class="slash-commands hidden"></div>
+                    <textarea id="message-input" placeholder="Message NexusMind... (type / for commands)" rows="1"></textarea>
+                    <div class="input-actions">
+                        <span id="char-count" class="char-count"></span>
+                        <button id="send-btn" class="btn-send" title="Send Message">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-footer">
+                    NexusMind may produce inaccurate information. Verify important facts independently.
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel -->
+        <aside id="right-panel" class="right-panel hidden">
+            <div class="panel-header">
+                <h3 id="panel-title">Panel</h3>
+                <button id="panel-close" class="btn-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div id="panel-content" class="panel-content">
+                <!-- Panel content loaded dynamically -->
+            </div>
+        </aside>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="modal-close btn-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>🤖 LLM Provider</h3>
+                    <div class="form-group">
+                        <label for="setting-provider">Provider</label>
+                        <select id="setting-provider" class="form-select">
+                            <option value="openai">OpenAI</option>
+                            <option value="anthropic">Anthropic</option>
+                            <option value="ollama">Ollama (Local)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="setting-api-key">API Key</label>
+                        <input type="password" id="setting-api-key" class="form-input" placeholder="Enter your API key...">
+                    </div>
+                    <div class="form-group">
+                        <label for="setting-base-url">Base URL <span class="text-muted">(optional)</span></label>
+                        <input type="text" id="setting-base-url" class="form-input" placeholder="https://api.openai.com/v1">
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>🎨 Appearance</h3>
+                    <div class="form-group">
+                        <label for="setting-theme">Theme</label>
+                        <select id="setting-theme" class="form-select">
+                            <option value="dark">Dark</option>
+                            <option value="light">Light</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>🧠 Agent Settings</h3>
+                    <div class="form-group">
+                        <label for="setting-system-prompt">System Prompt</label>
+                        <textarea id="setting-system-prompt" class="form-textarea" rows="4" placeholder="Custom system prompt..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-checkbox">
+                            <input type="checkbox" id="setting-memory" checked>
+                            <span>Enable Persistent Memory</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="settings-save" class="btn btn-primary">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

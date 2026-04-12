@@ -1,0 +1,20 @@
+services:
+  nexusmind:
+    build: .
+    container_name: nexusmind
+    ports:
+      - "8420:8420"
+    volumes:
+      - nexusmind-data:/root/.nexusmind
+    environment:
+      - NEXUSMIND_HOST=0.0.0.0
+      - NEXUSMIND_PORT=8420
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8420/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  nexusmind-data:
