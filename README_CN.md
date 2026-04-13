@@ -13,7 +13,7 @@
 
 [English](README.md) · [中文](README_CN.md) · [快速开始](#-快速开始) · [功能特性](#-核心功能)
 
-<img src="docs/images/banner.jpg" alt="NexusMind 横幅" width="100%">
+<img src="docs/images/banner.png" alt="NexusMind Web 界面 - 欢迎页" width="100%">
 
 ---
 
@@ -37,7 +37,7 @@
 
 ## 🏗️ 系统架构
 
-<img src="docs/images/architecture.jpg" alt="NexusMind 架构" width="100%">
+<img src="docs/images/architecture.png" alt="NexusMind 架构" width="100%">
 
 NexusMind 遵循**零框架哲学** —— 整个前端只有 3 个原生 JS 文件 + 1 个 CSS 文件，后端使用 Python 标准库 HTTP 服务器，仅依赖 `pyyaml`。
 
@@ -121,7 +121,9 @@ python -m cli --resume latest
 
 ### 🌐 精美 Web UI
 
-<img src="docs/images/demo.jpg" alt="NexusMind Web 界面" width="100%">
+<img src="docs/images/demo.png" alt="NexusMind Web 界面 - 聊天与命令" width="100%">
+
+<img src="docs/images/skills_panel.png" alt="NexusMind Web 界面 - 技能面板" width="100%">
 
 - **三栏布局** — 会话侧边栏、聊天区域、工具面板
 - **暗色/亮色主题** — 一键切换
@@ -133,7 +135,7 @@ python -m cli --resume latest
 
 ### 💻 强大的 CLI/REPL
 
-<img src="docs/images/cli_demo.jpg" alt="NexusMind CLI" width="100%">
+<img src="docs/images/cli_demo.png" alt="NexusMind CLI - 交互式 REPL" width="100%">
 
 - **交互式 REPL**，支持 Tab 补全和命令历史
 - **18+ 斜杠命令**，全面控制

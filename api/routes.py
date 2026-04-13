@@ -295,7 +295,9 @@ def handle_index(handler: BaseHTTPRequestHandler) -> Tuple[bytes, int, Dict[str,
 def handle_static(path: str) -> Tuple[bytes, int, Dict[str, str]]:
     """Serve static files."""
     static_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "static")
-    file_path = os.path.join(static_dir, path.lstrip("/"))
+    # path is like /static/style.css, we want just style.css
+    relative_path = path[len("/static/"):] if path.startswith("/static/") else path.lstrip("/")
+    file_path = os.path.join(static_dir, relative_path)
 
     # Prevent directory traversal
     if not os.path.abspath(file_path).startswith(os.path.abspath(static_dir)):

@@ -13,7 +13,7 @@
 
 [English](README.md) · [中文](README_CN.md) · [Getting Started](#-quick-start) · [Documentation](#-features)
 
-<img src="docs/images/banner.jpg" alt="NexusMind Banner" width="100%">
+<img src="docs/images/banner.png" alt="NexusMind Web UI - Welcome Screen" width="100%">
 
 ---
 
@@ -37,7 +37,7 @@ Most AI tools reset between sessions — they don't remember you, your projects,
 
 ## 🏗️ Architecture
 
-<img src="docs/images/architecture.jpg" alt="NexusMind Architecture" width="100%">
+<img src="docs/images/architecture.png" alt="NexusMind Architecture" width="100%">
 
 NexusMind follows a **zero-framework philosophy** — the entire frontend is 3 vanilla JS files + 1 CSS file, and the backend uses Python's standard library HTTP server with only `pyyaml` as a dependency.
 
@@ -121,7 +121,9 @@ python -m cli --resume latest
 
 ### 🌐 Beautiful Web UI
 
-<img src="docs/images/demo.jpg" alt="NexusMind Web UI" width="100%">
+<img src="docs/images/demo.png" alt="NexusMind Web UI - Chat with Commands" width="100%">
+
+<img src="docs/images/skills_panel.png" alt="NexusMind Web UI - Skills Panel" width="100%">
 
 - **Three-panel layout** — Sessions sidebar, chat area, tools panel
 - **Dark/Light themes** — Toggle with one click
@@ -133,7 +135,7 @@ python -m cli --resume latest
 
 ### 💻 Powerful CLI/REPL
 
-<img src="docs/images/cli_demo.jpg" alt="NexusMind CLI" width="100%">
+<img src="docs/images/cli_demo.png" alt="NexusMind CLI - Interactive REPL" width="100%">
 
 - **Interactive REPL** with tab completion and command history
 - **18+ slash commands** for full control
